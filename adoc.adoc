@@ -1,0 +1,71 @@
+= {service_name} — Design Canvas (Baceer)
+:context: {bounded_context}
+:owner: {domain_lead}
+:version: 1.0
+
+[cols="8*"]
+|===
+3+a| Name: 5+a| {service_name}
+
+3+a| *Description:* 5+a|
+- Bounded Context: {bounded_context}
+- Purpose: {purpose}
+- Owner (Domain Lead): {owner}
+
+8+| *Capabilities*
+8+a| {capabilities}
+
+8+| *Service API*
+3+| Commands 3+| Queries 2+| Events Published
+3+a| {commands}
+3+a| {queries}
+2+a| {events_published}
+
+8+| *CQRS Snapshot*
+8+a|
+- Command side: {command_side_summary}
+- Query side: {query_side_summary}
+- Read staleness target: p95 ≤ 3 s, p99 ≤ 10 s
+
+8+| *Outbox (Global Reference)*
+8+a|
+- Model: Local tx → append to Global Outbox (central publisher)
+- Replay & DLQ: global runbook applies
+- Note: this service {outbox_usage_note}
+
+8+| *Dependencies*
+4+| Invokes (Sync) 4+| Subscribes to (Async)
+4+a| {dependencies_sync}
+4+a| {dependencies_async}
+
+8+| *Data Stores*
+8+a| {data_stores}
+
+8+| *Observability*
+8+a|
+- Metrics: {metrics}
+- Traces: {traces}
+- Health endpoints: {health_endpoints}
+
+8+| *SLO/SLI & Alerting*
+8+a|
+- HTTP p95 ≤ 300 ms
+- gRPC p95 ≤ 150 ms
+- Read latency p95 ≤ 3 s
+- Availability ≥ 99.95 %
+- Lag threshold (N): TBD
+- Error rate threshold (X): TBD
+
+8+| *Runbook*
+8+a| {runbook_steps}
+
+8+| *Risks & ADRs*
+8+a|
+- Known risks: {risks}
+- ADR references:
+  * ADR-000 Design Canvas Standard
+  * ADR-001 Event Naming & Schema Compat
+  * ADR-002 Global Outbox & Idempotency
+  * ADR-003 CQRS Read SLO
+  * ADR-004 Observability & Runbook
+|===
